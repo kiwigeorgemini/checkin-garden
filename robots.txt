@@ -1,0 +1,31 @@
+# 签到花园 · AI 公益站导航
+# 搜索引擎与 AI 搜索爬虫全部放行
+
+User-agent: *
+Allow: /
+
+# --- AI 搜索 / 训练爬虫（显式放行） ---
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-Web
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: Bytespider
+Allow: /
+User-agent: Baiduspider
+Allow: /
+User-agent: Bingbot
+Allow: /
+User-agent: DuckDuckBot
+Allow: /
+
+Sitemap: https://cyancloudyang.github.io/checkin-garden/sitemap.xml

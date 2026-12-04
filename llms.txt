@@ -1,0 +1,46 @@
+# 签到花园 (Check-in Garden)
+
+> AI 公益站导航：21 个能每日签到、注册赠送或免注册直用的免费大模型 API 站点汇总，含实测额度与注册入口。面向中文用户。
+
+- 站点主页：https://cyancloudyang.github.io/checkin-garden/
+- 数据（JSON）：https://cyancloudyang.github.io/checkin-garden/data/sites.json
+- 面向机器的说明：本文件
+
+## 说明
+
+- 所谓「公益站」：由个人或小团队自建、以注册赠送和每日签到形式免费发放大模型 API 额度的中转站。
+- 卡片标注的额度为站长实测，随站方调整会变化；标「待实测」的未经验证。
+- 站内注册链接带站长邀请码（aff），注册后双方各得少量额度，不影响注册者本身所得。
+
+## 每日签到（13）
+
+- [SeekAI](https://seekai.cc/register?aff=oIa1)：$200 / 日；注册：邮箱注册。每天固定发 10 万额度，折合 $200，是我见过最豪的。界面全英文，签到按钮叫 Check in now；钱包余额和报价偶尔对不上，以能跑通为准。
+- [AgentRouter](https://agentrouter.org/register?aff=N0ab)：$25 / 日；注册：GitHub / LinuxDO 登录。注册送 $100。站里没有签到按钮——每天第一次登录自动发 $25，弹一句「签到成功」。接口只认它白名单里的客户端（claude-cli 之类），拿别的工具去调会被风控。
+- [简直了](https://jianzhile.vip/register?aff=kmyO)：¥10 / 日；注册：GitHub / LinuxDO 登录。签到 ¥10，稳得不像公益站。个人设置页点 Check in now，弹图片验证码，填对就到账。调用用它的 Codex 客户端就行。
+- [幻城](https://api.hcnsec.cn/register?aff=iLop)：最高 ¥1 万 / 日（答题）；注册：邮箱注册。网页上没有签到。微信小程序《重生之这一世我要好好学习人工智能》每天最多 10 局答题，达标发兑换码，回站内钱包兑换，一天最多换 1 万额度。全程微信里干。
+- [大汉 API](https://ai.dahanxingbang.dpdns.org/register?aff=SneE)：≈$0.01 / 日；注册：邮箱注册。签到随机 5000–10000 额度，够跑 deepseek 这些免费模型。站里还有任务中心可以多领点，平时很安静，不掉链子。
+- [可萌](https://api456.me/register?aff=xj1U)：≈$0.06–0.20 / 日；注册：邮箱注册。签到随机 3–10 万额度。模型按次收费（$0.02–0.05 一次），Claude、Gemini、DeepSeek 都有。公告更新勤，是少数还在认真运营的小站。
+- [酒栈](https://api.jiuzhan.top/register?aff=dGva)：¥0.1–0.2 / 日；注册：邮箱注册。签到有个门槛：昨天在这跑过至少 10 次调用。听着麻烦，但它 gemini-flash 才 ¥0.006 一次，随便用用就够数。签到那点钱是彩头，模型便宜才是正事。
+- [星驰](https://xingchiapi.com/register?aff=5BMBL3A446M2)：300 / 日 + 消费返利；注册：邮箱注册。一天 300，连续签有加码。消费按阶梯返（600 起返 300），每花 500 抽一次奖。余额显示四位数刀，是我这些站里最厚的。
+- [肖恩 AI](https://go.toter.me/register?code=RZMJH4)：约 8000–8800 单位 / 日；注册：邀请码注册（RZMJH4）。打开控制台就自动发当天额度（7400 + 每日 1200），不用点任何按钮。按 200/次扣，日常够用。站搬过家，老地址 free.supxh.xin 还能跳。
+- [TokenForge](https://tokenforge.ai.studio)：免费时段 + 每日签到；注册：邮箱注册。免费层只在特定时段开，几点开只在 Discord 说，时段外调用直接 503。另有每日 UTC 签到；充值是充多少送多少。
+- [Nova（Orbelis）](https://nova.vcrauo.com)：注册 $1 + 签到 $0.2 / 日；注册：邮箱 / GitHub / LinuxDO。注册 $1，进 TG 群再 $1，每天签 $0.2。DeepSeek 和 GLM 有几款免费，Plus 系 0.04x。注意它改名了，现在站点抬头叫 Orbelis。
+- [AnyRouter](https://anyrouter.top)：签到 ≈$25 / 日（社区口径）；注册：LinuxDO ≥2 级 或 .edu.cn 邮箱。社区说注册送 $100、日签 $25，站能打开，但门槛是 LinuxDO 二级或者教育邮箱。我没号，没实测到账，先按待实测摆着，别拿它当口粮。
+- [Velunqi](https://velunqi.asia)：签到 ≈¥80 / 日（社区口径）；注册：邮箱注册。社区口径日签 ¥80，这数字我没拆过——额度的单位和真实性都存疑。站是活的，先观望。
+
+## 注册赠送（5）
+
+- [DoCode](https://docode.cc/register?aff=kdiw)：注册送 50–100 刀；注册：邮箱注册（带邀请码多送 50）。带邀请码注册给 100，不带 50。回血还有两条路：B 站评论（+15 一条，一天最多 10 条）、编程比赛。签到 12 月初就关了，别惦记。gpt-6 系按高价倍率算钱，下单前看一眼价。
+- [Mrouter](https://mrouter.cn)：送 3 个月 Token Lite（约 500 次/天）；注册：网页注册。注册送 3 个月 Token Lite，500 次/天。免费组七八款模型，deepseek、Qwen 这些都有。缺点是慢，35 秒出第一段是常态，急活别用。
+- [AIAIAI](https://api.aiaiai001.com)：注册送 $5；注册：邮箱注册。注册送 $5，走邀请再各得 $5。GPT-Plus 系 0.1x 倍率，在公益站里算便宜。它还有代理分级，充得多分组价更低——听听就好，别为了折扣充值。
+- [DawCode](https://dawclaudecode.com)：注册送 $4；注册：邮箱注册。注册送 $4，0.3 倍率。模型覆盖夸张：Claude、GPT、Gemini、DeepSeek、Grok、GLM、Kimi 全在。首页要先点一份「地域告知确认书」，照点就行。
+- [OmniAI](https://omniai.cc)：注册送 1888 额度；注册：邮箱注册（免验证）。gpt-6.2 系 1x，智力正常，就是慢；邮箱随便填都能过。邀请码要找它家 TG bot 拿。12-04 再测时站点 301 自环打不开，等站方修。
+
+## 免注册直用（2）
+
+- [Pollinations](https://pollinations.ai)：文本 / 图像，完全免费；注册：无需注册、无需 key。不用注册不用 key，按 URL 直接调，文字和图都能出。玩具项目、原型验证首选；公共资源有全局限流，别拿它当生产。
+- [Camila](https://free.camila.qzz.io)：11 个 0 倍率模型 + 签到 200 积分；注册：网页注册。公益组 11 个模型 0 倍率，等于白送；另有每天签到 200 积分。站全英文，注册随便试。
+
+## 机场推荐（1）
+
+- [法拉利机场](https://hm7buq9o.flljc.com/#/register?code=M6ddHGzs)：签到送 100–150 MB 流量 / 日；注册：邮箱注册（付费订阅）。我在用的付费机场，套餐 100GB。面板每天签到送 100–150MB，一个月攒下来 3–4.5GB。签到是顺手的，别为它买套餐。

@@ -574,3 +574,20 @@ html[data-theme="auto"] .btn.go:hover { color: var(--bg); }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
+
+.faq h3 {
+  font-size: 14px;
+  margin: 16px 0 4px;
+}
+.faq h3:first-of-type { margin-top: 8px; }
+.faq p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.75;
+}
+.noscript-list { padding: 12px 2px; }
+.noscript-list h3 { font-size: 14px; margin: 18px 0 6px; }
+.noscript-list ol { padding-left: 20px; margin: 0; }
+.noscript-list li { font-size: 12.5px; color: var(--muted); line-height: 1.7; margin: 6px 0; }
+.noscript-list a { color: var(--ink); }
