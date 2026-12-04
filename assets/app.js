@@ -48,28 +48,38 @@
 
   /* ---------- 状态 ---------- */
   const state = {
-    q: "", cat: "all", auto: false, risk: false, sort: "default",
+    q: "", cat: "all", risk: false, sort: "default",
     data: null, sites: [],
   };
   try {
     const saved = JSON.parse(sessionStorage.getItem("cg.state") || "{}");
     Object.assign(state, {
       q: saved.q || "", cat: saved.cat || "all",
-      auto: !!saved.auto, risk: !!saved.risk, sort: saved.sort || "default",
+      risk: !!saved.risk, sort: saved.sort || "default",
     });
   } catch (e) {}
   const persist = () => {
     try {
       sessionStorage.setItem("cg.state", JSON.stringify({
-        q: state.q, cat: state.cat, auto: state.auto, risk: state.risk, sort: state.sort,
+        q: state.q, cat: state.cat, risk: state.risk, sort: state.sort,
       }));
     } catch (e) {}
   };
 
+  /* 切换分类后：滚动到列表顶部（让卡片顶到吸顶筛选条下方） */
+  function scrollToList() {
+    const list = document.getElementById("list");
+    if (!list) return;
+    const controls = document.querySelector(".controls");
+    const offset = (controls ? controls.getBoundingClientRect().height : 0) + 10;
+    const y = list.getBoundingClientRect().top + window.scrollY - offset;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (y > 8) window.scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
+  }
+
   const hostOf = (url) => {
     try { return new URL(url).host; } catch (e) { return url; }
   };
-  const isAuto = (s) => /^可自动化/.test(s.auto || "");
   const isRisk = (s) => !!(s.risk && s.risk.trim());
 
   /* ---------- 渲染：分类 tabs ---------- */
@@ -87,6 +97,7 @@
       btn.addEventListener("click", () => {
         state.cat = btn.dataset.cat;
         renderTabs(); renderList();
+        scrollToList();
       });
     });
   }
@@ -97,10 +108,9 @@
     const q = state.q.trim().toLowerCase();
     let list = state.sites.filter((s) => {
       if (state.cat !== "all" && s.category !== state.cat) return false;
-      if (state.auto && !isAuto(s)) return false;
       if (state.risk && !isRisk(s)) return false;
       if (!q) return true;
-      const hay = [s.name, s.id, s.url, hostOf(s.url), s.reward, s.action, s.register, s.auto, s.note, s.risk]
+      const hay = [s.name, s.id, s.url, hostOf(s.url), s.reward, s.action, s.register, s.note, s.risk]
         .join(" ").toLowerCase();
       return hay.includes(q);
     });
@@ -130,7 +140,6 @@
       : s.status === "unknown"
         ? "待实测"
         : `${esc(s.verified)} 实测`;
-    const autoCls = isAuto(s) ? " auto" : "";
     return `
     <article class="card" data-id="${esc(s.id)}" data-status="${esc(s.status)}" style="--line:${line}">
       <span class="seal" aria-hidden="true">已签</span>
@@ -142,7 +151,6 @@
       <div class="card-value">
         <span class="reward">${esc(s.reward)}</span>
         <span class="badge">${esc(s.action)}</span>
-        <span class="badge${autoCls}">${esc(s.auto)}</span>
       </div>
       <dl class="meta">
         <div><dt>注册</dt><dd>${esc(s.register)}</dd></div>
@@ -241,15 +249,8 @@
     sort.value = state.sort;
     sort.addEventListener("change", () => { state.sort = sort.value; persist(); renderList(); });
 
-    const chipAuto = $("#chipAuto");
     const chipRisk = $("#chipRisk");
-    chipAuto.setAttribute("aria-pressed", String(state.auto));
     chipRisk.setAttribute("aria-pressed", String(state.risk));
-    chipAuto.addEventListener("click", () => {
-      state.auto = !state.auto;
-      chipAuto.setAttribute("aria-pressed", String(state.auto));
-      persist(); renderList();
-    });
     chipRisk.addEventListener("click", () => {
       state.risk = !state.risk;
       chipRisk.setAttribute("aria-pressed", String(state.risk));
@@ -272,7 +273,7 @@
     state.sites = data.sites;
 
     $("#statTotal").textContent = String(data.sites.length);
-    $("#statAuto").textContent = String(data.sites.filter(isAuto).length);
+    $("#statCheckin").textContent = String(data.sites.filter((s) => s.category === "checkin").length);
     $("#statUpdated").textContent = data.meta.lastUpdated;
     $("#footUpdated").textContent = `· 数据更新 ${data.meta.lastUpdated}`;
     if (data.meta.github) {

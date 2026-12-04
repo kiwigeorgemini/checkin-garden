@@ -409,7 +409,6 @@ select.sort {
   padding: 2.5px 8px;
   white-space: nowrap;
 }
-.badge.auto { color: var(--ok); background: transparent; border: 1px solid color-mix(in srgb, var(--ok) 45%, transparent); }
 
 .meta {
   margin: 8px 0 0;
