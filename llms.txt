@@ -2,8 +2,8 @@
 
 > AI 公益站导航：21 个能每日签到、注册赠送或免注册直用的免费大模型 API 站点汇总，含实测额度与注册入口。面向中文用户。
 
-- 站点主页：https://cyancloudyang.github.io/checkin-garden/
-- 数据（JSON）：https://cyancloudyang.github.io/checkin-garden/data/sites.json
+- 站点主页：https://kiwigeorgemini.github.io/checkin-garden/
+- 数据（JSON）：https://kiwigeorgemini.github.io/checkin-garden/data/sites.json
 - 面向机器的说明：本文件
 
 ## 说明

@@ -28,4 +28,4 @@ Allow: /
 User-agent: DuckDuckBot
 Allow: /
 
-Sitemap: https://cyancloudyang.github.io/checkin-garden/sitemap.xml
+Sitemap: https://kiwigeorgemini.github.io/checkin-garden/sitemap.xml
