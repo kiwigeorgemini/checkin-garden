@@ -66,13 +66,17 @@
     } catch (e) {}
   };
 
-  /* 切换分类后：滚动到列表顶部（让卡片顶到吸顶筛选条下方） */
+  /* 切换分类后：把该分类的分组标题滚到吸顶筛选条下方（全部线路 → 列表顶部） */
   function scrollToList() {
-    const list = document.getElementById("list");
-    if (!list) return;
     const controls = document.querySelector(".controls");
     const offset = (controls ? controls.getBoundingClientRect().height : 0) + 10;
-    const y = list.getBoundingClientRect().top + window.scrollY - offset;
+    let target = null;
+    if (state.cat && state.cat !== "all") {
+      target = document.querySelector(`.line-header[data-cat="${state.cat}"]`);
+    }
+    if (!target) target = document.getElementById("list");
+    if (!target) return;
+    const y = target.getBoundingClientRect().top + window.scrollY - offset;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (y > 8) window.scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
   }
@@ -96,7 +100,9 @@
     tabs.querySelectorAll(".tab").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.cat = btn.dataset.cat;
-        renderTabs(); renderList();
+        persist();
+        tabs.querySelectorAll(".tab").forEach((t) =>
+          t.setAttribute("aria-pressed", String(t.dataset.cat === state.cat)));
         scrollToList();
       });
     });
@@ -107,7 +113,6 @@
   function visibleSites() {
     const q = state.q.trim().toLowerCase();
     let list = state.sites.filter((s) => {
-      if (state.cat !== "all" && s.category !== state.cat) return false;
       if (state.risk && !isRisk(s)) return false;
       if (!q) return true;
       const hay = [s.name, s.id, s.url, hostOf(s.url), s.reward, s.action, s.register, s.note, s.risk]
@@ -176,7 +181,7 @@
         const items = list.filter((s) => s.category === cat.id);
         if (!items.length) continue;
         html += `
-        <div class="line-header" style="--line:${LINE_VAR[cat.id]}">
+        <div class="line-header" data-cat="${esc(cat.id)}" style="--line:${LINE_VAR[cat.id]}">
           <span class="node" aria-hidden="true"></span>
           <h2>${esc(cat.name)}<span class="muted" style="font-size:12px;font-weight:400"> · ${items.length}</span></h2>
           <p>${esc(cat.blurb)}</p>
@@ -296,6 +301,29 @@
     bindControls();
     setStamps(getStamps());
     renderList();
+
+    // 滚动高亮：列表滚动到哪一段，哪个标签就点亮
+    let spyTicking = false;
+    const spy = () => {
+      spyTicking = false;
+      const controls = document.querySelector(".controls");
+      const cb = controls ? controls.getBoundingClientRect().bottom : 0;
+      let active = "all";
+      document.querySelectorAll(".line-header[data-cat]").forEach((h) => {
+        if (h.getBoundingClientRect().top <= cb + 12) active = h.dataset.cat;
+      });
+      if (active !== state.cat) {
+        state.cat = active;
+        document.querySelectorAll(".tab").forEach((t) =>
+          t.setAttribute("aria-pressed", String(t.dataset.cat === active)));
+      }
+    };
+    window.addEventListener("scroll", () => {
+      if (spyTicking) return;
+      spyTicking = true;
+      requestAnimationFrame(spy);
+    }, { passive: true });
+    spy();
 
     const clearBtn = $("#clearFilters");
     if (clearBtn) clearBtn.addEventListener("click", () => {
