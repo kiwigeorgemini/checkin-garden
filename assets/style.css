@@ -438,6 +438,14 @@ select.sort {
   overflow-wrap: anywhere;
 }
 
+.praise {
+  margin-left: auto;
+  align-self: center;
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
 .card-foot {
   display: flex; flex-wrap: wrap; gap: 8px;
   margin-top: 14px; align-items: center;

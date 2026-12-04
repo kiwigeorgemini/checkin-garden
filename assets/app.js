@@ -43,13 +43,18 @@
   };
   const setStamps = (set) => {
     try { localStorage.setItem(stampKey(), JSON.stringify([...set])); } catch (e) {}
-    $("#statStamped").textContent = String(set.size);
+    const el = $("#statStamped");
+    if (el) el.textContent = String(set.size);
   };
 
   /* ---------- 状态 ---------- */
+  /* 公开盖章计数器：abacus 免费计数服务，无账号、免注册、CORS 开放 */
+  const COUNTER = { base: "https://abacus.jasoncameron.dev", ns: "cg-a867132e65" };
+  const counterURL = (kind, id) => `${COUNTER.base}/${kind}/${COUNTER.ns}/${encodeURIComponent(id)}`;
+
   const state = {
     q: "", cat: "all", sort: "default",
-    data: null, sites: [],
+    data: null, sites: [], counts: {},
   };
   try {
     const saved = JSON.parse(sessionStorage.getItem("cg.state") || "{}");
@@ -162,8 +167,36 @@
       <div class="card-foot">
         <a class="btn go" href="${esc(s.url)}" target="_blank" rel="noopener">打开站点</a>
         <button class="btn stamp-btn" type="button" data-stamp="${esc(s.id)}" aria-pressed="false">在此打卡</button>
+        <span class="praise" data-praise="${esc(s.id)}">${state.counts[s.id] != null ? `${state.counts[s.id]} 人盖过章` : ""}</span>
       </div>
     </article>`;
+  }
+
+  /* ---------- 公开盖章计数 ---------- */
+  async function loadCounts() {
+    const tasks = state.sites.map(async (s) => {
+      const ctl = new AbortController();
+      const to = setTimeout(() => ctl.abort(), 8000);
+      try {
+        const r = await fetch(counterURL("get", s.id), { cache: "no-store", signal: ctl.signal });
+        if (!r.ok) return;
+        const j = await r.json();
+        if (typeof j.value === "number") state.counts[s.id] = j.value;
+      } catch (e) { /* 单站失败忽略 */ }
+      finally { clearTimeout(to); }
+    });
+    await Promise.all(tasks);
+    renderCounts();
+  }
+
+  function renderCounts() {
+    const vals = Object.values(state.counts);
+    const st = $("#statStamps");
+    if (st) st.textContent = vals.length ? String(vals.reduce((x, y) => x + y, 0)) : "–";
+    document.querySelectorAll("[data-praise]").forEach((el) => {
+      const n = state.counts[el.dataset.praise];
+      el.textContent = n != null && n > 0 ? `${n} 人盖过章` : "";
+    });
   }
 
   function renderList() {
@@ -222,17 +255,26 @@
       });
     });
 
-    // 打卡
+    // 打卡（= 盖章一次，同一浏览器不重复计数）
     cardsEl.querySelectorAll("[data-stamp]").forEach((btn) => {
-      btn.addEventListener("click", () => {
+      btn.addEventListener("click", async () => {
         const id = btn.dataset.stamp;
         const stamps2 = getStamps();
-        if (stamps2.has(id)) stamps2.delete(id); else stamps2.add(id);
+        if (stamps2.has(id)) return;
+        stamps2.add(id);
         setStamps(stamps2);
-        const stamped = stamps2.has(id);
-        btn.setAttribute("aria-pressed", String(stamped));
-        btn.textContent = stamped ? "已打卡 ✓" : "在此打卡";
-        btn.closest(".card").classList.toggle("stamped", stamped);
+        btn.setAttribute("aria-pressed", "true");
+        btn.textContent = "已打卡 ✓";
+        btn.closest(".card").classList.add("stamped");
+        if (state.counts[id] != null) state.counts[id] += 1;
+        renderCounts();
+        try {
+          const r = await fetch(counterURL("hit", id), { cache: "no-store" });
+          if (r.ok) {
+            const j = await r.json();
+            if (typeof j.value === "number") { state.counts[id] = j.value; renderCounts(); }
+          }
+        } catch (e) { /* 计数服务不可达时保留本地印章，不影响使用 */ }
       });
     });
   }
@@ -313,6 +355,8 @@
       requestAnimationFrame(spy);
     }, { passive: true });
     spy();
+
+    loadCounts();
 
     const clearBtn = $("#clearFilters");
     if (clearBtn) clearBtn.addEventListener("click", () => {
