@@ -250,6 +250,7 @@
     sort.addEventListener("change", () => { state.sort = sort.value; persist(); renderList(); });
 
     const chipRisk = $("#chipRisk");
+    if (!chipRisk) return;
     chipRisk.setAttribute("aria-pressed", String(state.risk));
     chipRisk.addEventListener("click", () => {
       state.risk = !state.risk;
@@ -262,13 +263,14 @@
   async function boot() {
     let data;
     try {
-      const res = await fetch("data/sites.json", { cache: "no-cache" });
+      const res = await fetch(`data/sites.json?v=${Date.now()}`, { cache: "no-store" });
       if (!res.ok) throw new Error(String(res.status));
       data = await res.json();
     } catch (e) {
       $("#cards").innerHTML = `<p class="empty">数据加载失败（data/sites.json）。请通过 HTTP 服务访问本站，例如 <code>python3 -m http.server</code>。</p>`;
       return;
     }
+    try {
     state.data = data;
     state.sites = data.sites;
 
@@ -294,6 +296,19 @@
     bindControls();
     setStamps(getStamps());
     renderList();
+
+    const clearBtn = $("#clearFilters");
+    if (clearBtn) clearBtn.addEventListener("click", () => {
+      state.q = ""; state.cat = "all"; state.risk = false; state.sort = "default";
+      persist();
+      $("#search").value = ""; $("#sort").value = "default";
+      $("#chipRisk").setAttribute("aria-pressed", "false");
+      renderTabs(); renderList();
+    });
+    } catch (err) {
+      console.error("签到花园初始化失败：", err);
+      $("#cards").innerHTML = `<p class="empty">页面脚本初始化出错：${String(err && err.message || err)}<br>请强制刷新（⌘⇧R / Ctrl-F5）后再试。</p>`;
+    }
   }
 
   boot();
