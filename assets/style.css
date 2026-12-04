@@ -575,17 +575,36 @@ html[data-theme="auto"] .btn.go:hover { color: var(--bg); }
   * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
 
-.faq h3 {
-  font-size: 14px;
-  margin: 16px 0 4px;
+.faq {
+  max-width: var(--w);
+  margin: 30px auto 0;
+  padding: 18px clamp(12px, 4vw, 28px) 10px;
 }
-.faq h3:first-of-type { margin-top: 8px; }
-.faq p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.75;
+.faq h2 {
+  font-size: 17px; font-weight: 750; margin: 0 0 8px;
+  display: flex; align-items: center; gap: 8px;
 }
+.faq h2::before {
+  content: ""; width: 10px; height: 10px; border-radius: 2px;
+  background: var(--spine); transform: rotate(45deg);
+}
+.faq-list { margin: 0; }
+.faq .qa { border-top: 1px dashed var(--hair); padding: 12px 0 10px; }
+.faq .qa:first-of-type { border-top: 0; }
+.faq dt {
+  display: flex; align-items: baseline; gap: 8px;
+  font-size: 13.5px; font-weight: 650; color: var(--ink);
+}
+.faq dt::before {
+  content: ""; flex: 0 0 6px; width: 6px; height: 6px;
+  border: 1.5px solid var(--spine); border-radius: 50%;
+  transform: translateY(-1.5px);
+}
+.faq dd {
+  margin: 5px 0 0 14px;
+  color: var(--muted); font-size: 13px; line-height: 1.75;
+}
+
 .noscript-list { padding: 12px 2px; }
 .noscript-list h3 { font-size: 14px; margin: 18px 0 6px; }
 .noscript-list ol { padding-left: 20px; margin: 0; }
