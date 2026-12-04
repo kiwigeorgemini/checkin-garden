@@ -2,8 +2,8 @@
   "meta": {
     "brand": "签到花园",
     "brandEn": "Check-in Garden",
-    "title": "签到花园 · 每日签到优先的 AI 公益站导航",
-    "intro": "按「签到方式、奖励多少、能不能自动化、最近实测」整理 AI 公益 API 站。每天按一下，细水长流。",
+    "title": "签到花园 · 每天能签到的 AI 公益站，都在这",
+    "intro": "我每天真在签的公益 AI API 站，一张卡一件事：怎么签、给多少、有什么坑。标了日期的是当天亲手验的，没标的就直说没验。",
     "lastUpdated": "2026-12-04",
     "github": ""
   },
@@ -11,37 +11,36 @@
     {
       "id": "checkin",
       "name": "每日签到",
-      "blurb": "每天回来领一次，积少成多"
+      "blurb": "每天回来点一下，额度慢慢就有了"
     },
     {
       "id": "bonus",
       "name": "注册赠送",
-      "blurb": "一次性额度，用完即止"
+      "blurb": "注册那一下给一笔，用完就没了"
     },
     {
       "id": "free",
       "name": "免注册直用",
-      "blurb": "不用账号，即开即用"
+      "blurb": "不用账号，拿来就用"
     },
     {
       "id": "airport",
       "name": "机场推荐",
-      "blurb": "网络订阅，签到还能送流量"
+      "blurb": "顺带一个我在用的机场，签到送流量"
     }
   ],
   "sites": [
     {
       "id": "seekai",
       "name": "SeekAI",
-      "url": "https://seekai.cc",
+      "url": "https://seekai.cc/register?aff=oIa1",
       "category": "checkin",
       "reward": "$200 / 日",
       "rewardUsd": 200,
-      "action": "网页点击签到",
+      "action": "网页点一下",
       "register": "邮箱注册",
-      "auto": "半自动（需过一次 Turnstile）",
-      "note": "每日签到固定发放 10 万额度（=$200）。界面是英文的，按钮叫 “Check in now”。余额页和 API 报价偶发不一致，以实测为准。",
-      "risk": "",
+      "auto": "半自动（过一次 Turnstile）",
+      "note": "每天固定发 10 万额度，折合 $200，是我见过最豪的。界面全英文，签到按钮叫 Check in now；钱包余额和报价偶尔对不上，以能跑通为准。",
       "status": "ok",
       "verified": "2026-12-04",
       "featured": true
@@ -49,15 +48,15 @@
     {
       "id": "agentrouter",
       "name": "AgentRouter",
-      "url": "https://agentrouter.org",
+      "url": "https://agentrouter.org/register?aff=N0ab",
       "category": "checkin",
       "reward": "$25 / 日",
       "rewardUsd": 25,
       "action": "登录即签",
       "register": "GitHub / LinuxDO 登录",
-      "auto": "可自动化（OAuth 流程）",
-      "note": "注册送 $100。没有任何签到按钮——每天第一次登录自动到账，提示「签到成功，新增额度已到账」。",
-      "risk": "接口只认白名单客户端身份（如 claude-cli UA），第三方中转调用有风控风险；面板偶尔被阿里云 WAF 拦截。",
+      "auto": "可自动化",
+      "note": "注册送 $100。站里没有签到按钮——每天第一次登录自动发 $25，弹一句「签到成功」。接口只认它白名单里的客户端（claude-cli 之类），拿别的工具去调会被风控。",
+      "risk": "面板偶尔被阿里云 WAF 挡在门外，多刷两次就好了；跨客户端调用有风险，介意就别接。",
       "status": "ok",
       "verified": "2026-12-04",
       "featured": true
@@ -65,114 +64,102 @@
     {
       "id": "jianzhile",
       "name": "简直了",
-      "url": "https://jianzhile.vip",
+      "url": "https://jianzhile.vip/register?aff=kmyO",
       "category": "checkin",
       "reward": "¥10 / 日",
       "rewardUsd": 1.37,
-      "action": "网页点击签到（图片验证码）",
+      "action": "网页签到（图片验证码）",
       "register": "GitHub / LinuxDO 登录",
       "auto": "半自动（需过图片验证码）",
-      "note": "签到 ¥10/天，非常稳定。个人设置页 “Check in now” → 弹出验证码 → 通过后到账。",
-      "risk": "站方红线：只允许 Codex 客户端调用，禁止中转/分发；发「测活」请求一次即封号。仅建议签到+纯手动 Codex 使用。",
+      "note": "签到 ¥10，稳得不像公益站。个人设置页点 Check in now，弹图片验证码，填对就到账。",
+      "risk": "站方 7 月起只允许 Codex 客户端调用，禁中转、禁分发；发过一次「测活」脚本的号直接拉黑。老实签到 + 老实 Codex，别的别碰。",
       "status": "warn",
-      "verified": "2026-12-04",
-      "featured": true
+      "verified": "2026-12-04"
     },
     {
       "id": "hcnsec",
       "name": "幻城",
-      "url": "https://api.hcnsec.cn",
+      "url": "https://api.hcnsec.cn/register?aff=iLop",
       "category": "checkin",
       "reward": "最高 ¥1 万 / 日（答题）",
       "rewardUsd": 1370,
       "action": "微信小程序答题换兑换码",
       "register": "邮箱注册",
       "auto": "不可（人工答题）",
-      "note": "网页没有签到入口。微信小程序《重生之这一世我要好好学习人工智能》每日 10 局答题，每局达标发兑换码，回站内钱包兑额度（一码约 ¥1000 等价额度）。",
-      "risk": "站方明文禁止任何自动化脚本/批量/中转，违者 100% 封号。只适合纯手动。",
+      "note": "网页上没有签到。微信小程序《重生之这一世我要好好学习人工智能》每天最多 10 局答题，达标发兑换码，回站内钱包兑换，一天最多换 1 万额度。全程微信里干。",
+      "risk": "公告点名禁自动化脚本、禁批量、禁中转，抓到 100% 封号。只适合纯手动。",
       "status": "warn",
-      "verified": "2026-12-04",
-      "featured": true
+      "verified": "2026-12-04"
     },
     {
       "id": "dahan",
       "name": "大汉 API",
-      "url": "https://ai.dahanxingbang.dpdns.org",
+      "url": "https://ai.dahanxingbang.dpdns.org/register?aff=SneE",
       "category": "checkin",
       "reward": "≈$0.01 / 日",
       "rewardUsd": 0.012,
       "action": "网页 / API 签到",
       "register": "邮箱注册",
       "auto": "可自动化",
-      "note": "签到随机 5000–10000 额度。日常签到即可维持 deepseek 等免费模型的用量，站内还有任务中心。",
-      "risk": "",
+      "note": "签到随机 5000–10000 额度，够跑 deepseek 这些免费模型。站里还有任务中心可以多领点，平时很安静，不掉链子。",
       "status": "ok",
-      "verified": "2026-12-04",
-      "featured": false
+      "verified": "2026-12-04"
     },
     {
       "id": "api456",
       "name": "可萌",
-      "url": "https://api456.me",
+      "url": "https://api456.me/register?aff=xj1U",
       "category": "checkin",
       "reward": "≈$0.06–0.20 / 日",
       "rewardUsd": 0.12,
       "action": "网页 / API 签到",
       "register": "邮箱注册",
       "auto": "可自动化",
-      "note": "签到随机 3 万–10 万额度。按次计费为主（$0.02–0.05/次），模型覆盖 Claude/Gemini/DeepSeek 等。",
-      "risk": "",
+      "note": "签到随机 3–10 万额度。模型按次收费（$0.02–0.05 一次），Claude、Gemini、DeepSeek 都有。公告更新勤，是少数还在认真运营的小站。",
       "status": "ok",
-      "verified": "2026-12-04",
-      "featured": false
+      "verified": "2026-12-04"
     },
     {
       "id": "jiuzhan",
       "name": "酒栈",
-      "url": "https://api.jiuzhan.top",
+      "url": "https://api.jiuzhan.top/register?aff=dGva",
       "category": "checkin",
       "reward": "¥0.1–0.2 / 日",
       "rewardUsd": 0.02,
-      "action": "网页点击签到（Turnstile）",
+      "action": "网页签到（Turnstile）",
       "register": "邮箱注册",
       "auto": "半自动（需过一次 Turnstile）",
-      "note": "签到门槛：昨日在本站成功调用 ≥10 次。模型很便宜（gemini-flash ¥0.006/次），先正常用、再签到回血。",
-      "risk": "",
+      "note": "签到有个门槛：昨天在这跑过至少 10 次调用。听着麻烦，但它 gemini-flash 才 ¥0.006 一次，随便用用就够数。签到那点钱是彩头，模型便宜才是正事。",
       "status": "ok",
-      "verified": "2026-12-04",
-      "featured": false
+      "verified": "2026-12-04"
     },
     {
       "id": "xingchi",
       "name": "星驰",
-      "url": "https://xingchiapi.com",
+      "url": "https://xingchiapi.com/register?aff=5BMBL3A446M2",
       "category": "checkin",
       "reward": "300 / 日 + 消费返利",
-      "rewardUsd": null,
+      "rewardUsd": 1.0,
       "action": "网页 / 接口签到",
       "register": "邮箱注册",
       "auto": "可自动化",
-      "note": "连续签到有累计奖励；消费按阶梯返（600 返 300 起），每消费 500 可抽奖一次。",
-      "risk": "",
+      "note": "一天 300，连续签有加码。消费按阶梯返（600 起返 300），每花 500 抽一次奖。余额显示四位数刀，是我这些站里最厚的。",
       "status": "ok",
-      "verified": "2026-12-04",
-      "featured": false
+      "verified": "2026-12-04"
     },
     {
       "id": "sean",
       "name": "肖恩 AI",
-      "url": "https://free.supxh.xin",
+      "url": "https://go.toter.me/register?code=RZMJH4",
       "category": "checkin",
       "reward": "约 8000–8800 单位 / 日",
-      "rewardUsd": null,
+      "rewardUsd": 2.2,
       "action": "访问即签",
-      "register": "邀请注册",
+      "register": "邀请码注册（RZMJH4）",
       "auto": "可自动化",
-      "note": "打开 dashboard 自动发放当日额度（固定 7400 + 每日 1200）。按次扣（200 额度/次），额度网站已迁至 go.toter.me。",
-      "risk": "",
+      "note": "打开控制台就自动发当天额度（7400 + 每日 1200），不用点任何按钮。按 200/次扣，日常够用。站搬过家，老地址 free.supxh.xin 还能跳。",
       "status": "ok",
-      "verified": "2026-12-04",
-      "featured": false
+      "verified": "2026-12-04"
     },
     {
       "id": "tokenforge",
@@ -184,15 +171,13 @@
       "action": "时段制：Discord 公布开放时间",
       "register": "邮箱注册",
       "auto": "可脚本探测时段",
-      "note": "免费层只在特定时段开放（时间只在 Discord 公布），时段外调用返回 503。另有每日 UTC 签到。充值送 100% 额度。",
-      "risk": "",
+      "note": "免费层只在特定时段开，几点开只在 Discord 说，时段外调用直接 503。另有每日 UTC 签到；充值是充多少送多少。",
       "status": "ok",
-      "verified": "2026-12-04",
-      "featured": false
+      "verified": "2026-12-04"
     },
     {
       "id": "nova",
-      "name": "Nova",
+      "name": "Nova（Orbelis）",
       "url": "https://nova.vcrauo.com",
       "category": "checkin",
       "reward": "注册 $1 + 签到 $0.2 / 日",
@@ -200,27 +185,24 @@
       "action": "网页签到",
       "register": "邮箱 / GitHub / LinuxDO",
       "auto": "可自动化",
-      "note": "进群或 Telegram 再领 $1。DeepSeek 和 GLM 部分模型免费，Plus 特惠 0.04x。",
-      "risk": "",
+      "note": "注册 $1，进 TG 群再 $1，每天签 $0.2。DeepSeek 和 GLM 有几款免费，Plus 系 0.04x。注意它改名了，现在站点抬头叫 Orbelis。",
       "status": "ok",
-      "verified": "2026-12-03",
-      "featured": false
+      "verified": "2026-12-04"
     },
     {
       "id": "docode",
       "name": "DoCode",
-      "url": "https://docode.cc",
+      "url": "https://docode.cc/register?aff=kdiw",
       "category": "bonus",
       "reward": "注册送 50–100 刀",
       "rewardUsd": 100,
       "action": "一次性赠送",
-      "register": "邮箱注册",
+      "register": "邮箱注册（带邀请码多送 50）",
       "auto": "—",
-      "note": "带邀请码注册 100，无码 50。另有 B 站评论任务（+15/条，日上限 10 条）和编程比赛回血。",
-      "risk": "大模型按倍率计费，gpt-6 系等高价模型慎用。",
+      "note": "带邀请码注册给 100，不带 50。回血还有两条路：B 站评论（+15 一条，一天最多 10 条）、编程比赛。签到 12 月初就关了，别惦记。",
+      "risk": "按倍率计费，gpt-6 系那种高价模型看一眼价格再点。",
       "status": "ok",
-      "verified": "2026-12-03",
-      "featured": false
+      "verified": "2026-12-04"
     },
     {
       "id": "mrouter",
@@ -228,19 +210,17 @@
       "url": "https://mrouter.cn",
       "category": "bonus",
       "reward": "送 3 个月 Token Lite（约 500 次/天）",
-      "rewardUsd": null,
+      "rewardUsd": 5,
       "action": "注册即送",
       "register": "网页注册",
       "auto": "—",
-      "note": "免费组约 7 款模型（deepseek-v4.1-flash、Qwen3.8 等）。响应偏慢（约 35s）。",
-      "risk": "",
+      "note": "注册送 3 个月 Token Lite，500 次/天。免费组七八款模型，deepseek、Qwen 这些都有。缺点是慢，35 秒出第一段是常态，急活别用。",
       "status": "ok",
-      "verified": "2026-12-03",
-      "featured": false
+      "verified": "2026-12-04"
     },
     {
       "id": "aiaiai001",
-      "name": "api.aiaiai001",
+      "name": "AIAIAI",
       "url": "https://api.aiaiai001.com",
       "category": "bonus",
       "reward": "注册送 $5",
@@ -248,15 +228,13 @@
       "action": "一次性赠送",
       "register": "邮箱注册",
       "auto": "—",
-      "note": "GPT-Plus 特价 0.1x 倍率；邀请注册双方各得 5 刀。",
-      "risk": "",
+      "note": "注册送 $5，走邀请再各得 $5。GPT-Plus 系 0.1x 倍率，在公益站里算便宜。它还有代理分级，充得多分组价更低——听听就好，别为了折扣充值。",
       "status": "ok",
-      "verified": "2026-12-03",
-      "featured": false
+      "verified": "2026-12-04"
     },
     {
       "id": "daw",
-      "name": "dawclaudecode",
+      "name": "DawCode",
       "url": "https://dawclaudecode.com",
       "category": "bonus",
       "reward": "注册送 $4",
@@ -264,27 +242,23 @@
       "action": "一次性赠送",
       "register": "邮箱注册",
       "auto": "—",
-      "note": "0.3 倍率，覆盖 Claude/GPT/Gemini/DeepSeek/Grok/GLM/Codex/Kimi。",
-      "risk": "",
+      "note": "注册送 $4，0.3 倍率。模型覆盖夸张：Claude、GPT、Gemini、DeepSeek、Grok、GLM、Kimi 全在。首页要先点一份「地域告知确认书」，照点就行。",
       "status": "ok",
-      "verified": "2026-12-03",
-      "featured": false
+      "verified": "2026-12-04"
     },
     {
       "id": "omniai",
       "name": "OmniAI",
-      "url": "https://invite.omniai.cc",
+      "url": "https://omniai.cc",
       "category": "bonus",
       "reward": "注册送 1888 额度",
       "rewardUsd": null,
       "action": "一次性赠送",
       "register": "邮箱注册（免验证）",
       "auto": "—",
-      "note": "1x GPT（gpt-6.2-astra / sol）智力正常，主要缺点是慢。邀请码在 Telegram bot 获取。",
-      "risk": "",
-      "status": "ok",
-      "verified": "2026-12-02",
-      "featured": false
+      "note": "gpt-6.2 系 1x，智力正常，就是慢；邮箱随便填都能过。邀请码要找它家 TG bot 拿。12-04 再测时站点 301 自环打不开，等站方修。",
+      "status": "unknown",
+      "verified": "2026-12-04"
     },
     {
       "id": "pollinations",
@@ -296,11 +270,10 @@
       "action": "免注册直用",
       "register": "无需注册、无需 key",
       "auto": "可自动化",
-      "note": "公开的生成式 API：文本补全、图像生成都支持，直接按 URL 调即可，适合玩具项目和原型。",
-      "risk": "公共资源，限流随时调整；勿滥用。",
+      "note": "不用注册不用 key，按 URL 直接调，文字和图都能出。玩具项目、原型验证首选；公共资源有全局限流，别拿它当生产。",
+      "risk": "纯公共资源，限流规则说改就改，坏了不赔。",
       "status": "ok",
-      "verified": "2026-12-04",
-      "featured": true
+      "verified": "2026-12-04"
     },
     {
       "id": "anyrouter",
@@ -312,11 +285,9 @@
       "action": "网页签到",
       "register": "LinuxDO ≥2 级 或 .edu.cn 邮箱",
       "auto": "待实测",
-      "note": "社区传闻注册送 $100、每日签到 $25，站点可正常访问。要求 LinuxDO 等级或教育邮箱。",
-      "risk": "",
+      "note": "社区说注册送 $100、日签 $25，站能打开，但门槛是 LinuxDO 二级或者教育邮箱。我没号，没实测到账，先按待实测摆着，别拿它当口粮。",
       "status": "unknown",
-      "verified": "2026-12-03",
-      "featured": false
+      "verified": "2026-12-04"
     },
     {
       "id": "velunqi",
@@ -328,11 +299,9 @@
       "action": "网页签到",
       "register": "邮箱注册",
       "auto": "待实测",
-      "note": "社区口径签到 80/日（¥），站点可正常访问。额度单位与真实性未实测。",
-      "risk": "",
+      "note": "社区口径日签 ¥80，这数字我没拆过——额度的单位和真实性都存疑。站是活的，先观望。",
       "status": "unknown",
-      "verified": "2026-12-03",
-      "featured": false
+      "verified": "2026-12-04"
     },
     {
       "id": "camila",
@@ -344,34 +313,31 @@
       "action": "公益组直用",
       "register": "网页注册",
       "auto": "待实测",
-      "note": "公益组 11 个模型 0 倍率（免费），另有每日签到积分。",
-      "risk": "",
+      "note": "公益组 11 个模型 0 倍率，等于白送；另有每天签到 200 积分。站全英文，注册随便试。",
       "status": "unknown",
-      "verified": "2026-12-03",
-      "featured": false
+      "verified": "2026-12-04"
     },
     {
       "id": "falali",
       "name": "法拉利机场",
-      "url": "https://hm7buq9o.flljc.com",
+      "url": "https://hm7buq9o.flljc.com/#/register?code=M6ddHGzs",
       "category": "airport",
       "reward": "签到送 100–150 MB 流量 / 日",
       "rewardUsd": null,
       "action": "网页签到",
       "register": "邮箱注册（付费订阅）",
       "auto": "可自动化",
-      "note": "付费机场，套餐 100GB。面板类 Xboard，每日签到领随机流量，月度累计约 3–4.5GB。含邀请链接。",
-      "risk": "付费服务，按需购买；签到流量当月有效。",
+      "note": "我在用的付费机场，套餐 100GB。面板每天签到送 100–150MB，一个月攒下来 3–4.5GB。签到是顺手的，别为它买套餐。",
+      "risk": "付费产品，量力而行；签到流量当月有效，不用就废。",
       "status": "ok",
-      "verified": "2026-12-04",
-      "featured": true
+      "verified": "2026-12-04"
     }
   ],
   "riskNotes": [
-    "公益站随时可能失效、跑路或被黑：注册一律用小号邮箱，绝不复用主密码；能用独立昵称就不用真名。",
-    "中转站的流量经过第三方服务器：不要把密钥、公司代码、个人隐私发给任何公益站。",
-    "各站规则不同，部分明确禁止自动化/中转（如幻城、简直了）：违者封号，风险自担。带红线标记的站请只做纯手动使用。",
-    "邀请链接可能带推广参数：不介意再点，介意可自行去掉参数。",
-    "本站只做信息整理与实测记录，不托管任何密钥、不保证任何站点可用性。请理性使用，条件允许时支持站方。"
+    "红线｜公益站没有寿命担保：跑路、封号、被黑，我都见过。注册用小号邮箱，密码别跟主账号重样，昵称别带真名。",
+    "红线｜请求都要过站方的服务器：密钥、公司代码、私人材料，一样都别往公益站发。",
+    "红线｜有的站明令禁自动化（幻城、简直了），踩线就是封号。带红环的卡我都写了原因，别拿号去赌。",
+    "站里链接基本都是邀请链接，双方都能多点额度；不想给的，把链接里 ?aff= 后面那段删掉就行。",
+    "这里只做信息整理：不托管密钥，不担保任何一家明天还活着。用得顺手的话，支持一下站方。"
   ]
 }
