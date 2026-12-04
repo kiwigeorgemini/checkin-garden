@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>签到花园 · 每日签到优先的 AI 公益站导航</title>
+  <meta name="description" content="按「签到方式、奖励多少、能不能自动化、最近实测」整理 AI 公益 API 站。每天按一下，细水长流。含免注册直用资源与机场推荐。" />
+  <meta property="og:title" content="签到花园 · 每日签到优先的 AI 公益站导航" />
+  <meta property="og:description" content="按「签到方式、奖励多少、能不能自动化、最近实测」整理 AI 公益 API 站。" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#f2f5f4" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b1a21" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <a class="skip" href="#list">跳到站点列表</a>
+
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="签到花园首页">
+      <span class="brand-mark" aria-hidden="true">签</span>
+      <span class="brand-name">签到花园</span>
+      <span class="brand-en">CHECK-IN GARDEN</span>
+    </a>
+    <button class="theme-btn" id="themeBtn" type="button" data-mode="auto" title="切换主题：跟随系统 / 浅色 / 深色">
+      <span class="dot" aria-hidden="true"></span><span id="themeLabel">跟随系统</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>每天按一下，<br />把额度<span class="seal-word">攒</span>起来。</h1>
+      <p class="lede">
+        按「<strong>怎么签 · 给多少 · 有没有坑</strong>」整理的公益 AI API 站。
+        每张卡都标注<strong>实测日期</strong>——不吹上限，只写踩过的。
+      </p>
+      <div class="stats" id="stats" aria-label="站点统计">
+        <span class="stat"><b id="statTotal">–</b> 个站点</span>
+        <span class="stat"><b id="statAuto">–</b> 个可自动化</span>
+        <span class="stat">更新于 <b id="statUpdated" class="mono">–</b></span>
+        <span class="stat alert">今日已打卡 <b id="statStamped" class="mono">0</b> 站</span>
+      </div>
+    </section>
+
+    <section class="controls controls-sticky" aria-label="筛选与搜索">
+      <div class="controls-row">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.5-3.5"></path>
+          </svg>
+          <input id="search" type="search" placeholder="搜站名、域名或奖励，比如「$25」「签到」" aria-label="搜索站点" autocomplete="off" />
+        </div>
+        <select class="sort" id="sort" aria-label="排序方式">
+          <option value="default">默认排序（推荐）</option>
+          <option value="reward">奖励从高到低</option>
+          <option value="recent">最近实测优先</option>
+        </select>
+      </div>
+      <div class="tabs" id="tabs" role="group" aria-label="站点分类"></div>
+      <div class="chips">
+        <button class="chip" id="chipAuto" type="button" aria-pressed="false">只看可自动化</button>
+        <button class="chip" id="chipRisk" type="button" aria-pressed="false">只看有风险提示</button>
+        <span class="count" id="count" aria-live="polite"></span>
+      </div>
+      <p class="legend">节点：<span class="ring">◉ 实心环</span> = 已实测可用 · <span class="ring">◌ 虚线环</span> = 待实测 · <span class="ring">◎ 红环</span> = 有风险红线</p>
+    </section>
+
+    <section class="list" id="list" aria-label="站点列表">
+      <div class="spine" aria-hidden="true"></div>
+      <div class="cards" id="cards"></div>
+      <p class="empty" id="empty" hidden>没有匹配的站点。换个关键词，或清掉筛选试试。</p>
+    </section>
+
+    <section class="risks" id="risks">
+      <h2>风险与免责</h2>
+      <ul id="riskList"></ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>签到花园 <span class="mono" id="footUpdated"></span></span>
+    <span>只做信息整理，不托管任何密钥</span>
+    <a href="#risks">风险须知</a>
+    <span class="mono" id="footGithub"></span>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

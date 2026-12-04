@@ -1,0 +1,8 @@
+.DS_Store
+._*
+Thumbs.db
+
+# 本地临时
+*.log
+node_modules/
+.venv/
