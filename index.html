@@ -12,7 +12,7 @@
   <meta name="theme-color" content="#f2f5f4" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0b1a21" media="(prefers-color-scheme: dark)" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="assets/style.css?v=20261204f" />
+  <link rel="stylesheet" href="assets/style.css?v=20261204g" />
 </head>
 <body>
   <a class="skip" href="#list">跳到站点列表</a>
@@ -60,10 +60,9 @@
       </div>
       <div class="tabs" id="tabs" role="group" aria-label="站点分类"></div>
       <div class="chips">
-        <button class="chip" id="chipRisk" type="button" aria-pressed="false">只看有风险提示</button>
         <span class="count" id="count" aria-live="polite"></span>
       </div>
-      <p class="legend">节点：<span class="ring">◉ 实心环</span> = 已实测可用 · <span class="ring">◌ 虚线环</span> = 待实测 · <span class="ring">◎ 红环</span> = 有风险红线</p>
+      <p class="legend">节点：<span class="ring">◉ 实心环</span> = 已实测 · <span class="ring">◌ 虚线环</span> = 待实测</p>
     </section>
 
     <section class="list" id="list" aria-label="站点列表">
@@ -73,7 +72,7 @@
     </section>
 
     <section class="risks" id="risks">
-      <h2>丑话说在前头</h2>
+      <h2>几句实话</h2>
       <ul id="riskList"></ul>
     </section>
   </main>
@@ -81,10 +80,10 @@
   <footer class="footer">
     <span>签到花园 <span class="mono" id="footUpdated"></span></span>
     <span>不托管密钥 · 不担保可用性</span>
-    <a href="#risks">风险须知</a>
+    <a href="#risks">几句实话</a>
     <span class="mono" id="footGithub"></span>
   </footer>
 
-  <script src="assets/app.js?v=20261204f"></script>
+  <script src="assets/app.js?v=20261204g"></script>
 </body>
 </html>

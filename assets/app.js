@@ -48,20 +48,20 @@
 
   /* ---------- 状态 ---------- */
   const state = {
-    q: "", cat: "all", risk: false, sort: "default",
+    q: "", cat: "all", sort: "default",
     data: null, sites: [],
   };
   try {
     const saved = JSON.parse(sessionStorage.getItem("cg.state") || "{}");
     Object.assign(state, {
       q: saved.q || "", cat: saved.cat || "all",
-      risk: !!saved.risk, sort: saved.sort || "default",
+      sort: saved.sort || "default",
     });
   } catch (e) {}
   const persist = () => {
     try {
       sessionStorage.setItem("cg.state", JSON.stringify({
-        q: state.q, cat: state.cat, risk: state.risk, sort: state.sort,
+        q: state.q, cat: state.cat, sort: state.sort,
       }));
     } catch (e) {}
   };
@@ -84,7 +84,6 @@
   const hostOf = (url) => {
     try { return new URL(url).host; } catch (e) { return url; }
   };
-  const isRisk = (s) => !!(s.risk && s.risk.trim());
 
   /* ---------- 渲染：分类 tabs ---------- */
   function renderTabs() {
@@ -113,9 +112,8 @@
   function visibleSites() {
     const q = state.q.trim().toLowerCase();
     let list = state.sites.filter((s) => {
-      if (state.risk && !isRisk(s)) return false;
       if (!q) return true;
-      const hay = [s.name, s.id, s.url, hostOf(s.url), s.reward, s.action, s.register, s.note, s.risk]
+      const hay = [s.name, s.id, s.url, hostOf(s.url), s.reward, s.action, s.register, s.note]
         .join(" ").toLowerCase();
       return hay.includes(q);
     });
@@ -161,7 +159,6 @@
         <div><dt>注册</dt><dd>${esc(s.register)}</dd></div>
       </dl>
       <p class="note">${esc(s.note)}</p>
-      ${s.risk ? `<div class="risk">${esc(s.risk)}</div>` : ""}
       <div class="card-foot">
         <a class="btn go" href="${esc(s.url)}" target="_blank" rel="noopener">打开站点</a>
         <button class="btn stamp-btn" type="button" data-stamp="${esc(s.id)}" aria-pressed="false">在此打卡</button>
@@ -254,14 +251,6 @@
     sort.value = state.sort;
     sort.addEventListener("change", () => { state.sort = sort.value; persist(); renderList(); });
 
-    const chipRisk = $("#chipRisk");
-    if (!chipRisk) return;
-    chipRisk.setAttribute("aria-pressed", String(state.risk));
-    chipRisk.addEventListener("click", () => {
-      state.risk = !state.risk;
-      chipRisk.setAttribute("aria-pressed", String(state.risk));
-      persist(); renderList();
-    });
   }
 
   /* ---------- 启动 ---------- */
@@ -327,10 +316,9 @@
 
     const clearBtn = $("#clearFilters");
     if (clearBtn) clearBtn.addEventListener("click", () => {
-      state.q = ""; state.cat = "all"; state.risk = false; state.sort = "default";
+      state.q = ""; state.cat = "all"; state.sort = "default";
       persist();
       $("#search").value = ""; $("#sort").value = "default";
-      $("#chipRisk").setAttribute("aria-pressed", "false");
       renderTabs(); renderList();
     });
     } catch (err) {
